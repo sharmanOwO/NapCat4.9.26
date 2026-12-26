@@ -1,0 +1,21 @@
+name: napcat-stable
+services:
+  napcat:
+    image: napcat-local:4.9.26-stable
+    platform: linux/amd64
+    pull_policy: never
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6099:6099"
+    volumes:
+      - qq:/app/.config/QQ
+      - config:/app/napcat/config
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  qq:
+  config:
